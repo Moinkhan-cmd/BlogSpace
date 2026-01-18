@@ -59,6 +59,7 @@ export function BlogList({ onBlogSelect, selectedId }: BlogListProps) {
           key={blog.id}
           blog={blog}
           onClick={() => onBlogSelect(blog.id)}
+          isSelected={selectedId === blog.id}
         />
       ))}
     </div>

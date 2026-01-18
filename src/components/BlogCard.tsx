@@ -5,11 +5,12 @@ import { Badge } from './ui/badge'
 interface BlogCardProps {
   blog: Blog
   onClick: () => void
+  isSelected?: boolean
 }
 
-export function BlogCard({ blog, onClick }: BlogCardProps) {
+export function BlogCard({ blog, onClick, isSelected }: BlogCardProps) {
   return (
-    <Card className="cursor-pointer hover:shadow-md transition-shadow" onClick={onClick}>
+    <Card className={`cursor-pointer hover:shadow-md transition-shadow ${isSelected ? 'ring-2 ring-primary' : ''}`} onClick={onClick}>
       <CardHeader>
         <div className="flex flex-wrap gap-2 mb-2">
           {blog.category.map((cat) => (
